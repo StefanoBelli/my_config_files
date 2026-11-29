@@ -1,16 +1,22 @@
 # SecureBoot Kit
----
 
 Stuff I use to setup secure boot manually.
 
- * Shim
- * GRUB standalone (```shim_lock```)
- * Signed kernel image
- * Signed NVIDIA drivers
+ * **Shim**
+ * **GRUB standalone**
+ * **Signed kernel image**
+ * **Signed NVIDIA drivers**
 
  ```# make install``` installs the scripts and the pacman hooks.
  
  ```# make unistall``` does the exact opposite.
+
+ | Component       | Who checks    | Key                      | Description                                                       |
+ | --------------- | ------------- | ------------------------ | ----------------------------------------------------------------- |
+ | Shim            | UEFI firmware | Microsoft signing key    | none                                                              |
+ | GRUB standalone | Shim          | Machine Owner Key (MOK)  | none                                                              |
+ | Kernel image    | GRUB/Shim     | Machine Owner Key (MOK)  | GRUB signature checking enforced through Shim (```shim_lock```)   |
+ | NVIDIA drivers  | Linux kernel  | Machine Owner Key (MOK)  | Kernel-specific signing infrastructure, same key as for MOK       |
 
 ## ```generate-mok.sh```
 
@@ -59,4 +65,4 @@ Pacman hooks allow us to implement the above explained behavior.
 
 ### Kernel lockdown
 
-Ensure kernel lockdown is enabled.
+Ensure kernel lockdown is enabled: this ensures, among other things, that only signed modules can be loaded into the kernel.
