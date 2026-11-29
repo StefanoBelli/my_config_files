@@ -70,6 +70,7 @@ __set_prompt() {
     local c_red='\[\e[1;31m\]'
     local c_blue='\[\e[1;34m\]'
     local c_white='\[\e[1;37m\]'
+    local c_yellow='\[\e[1;33m\]'
     local c_exit
     local c_user
     local c_prompt_char
@@ -96,7 +97,8 @@ __set_prompt() {
 
     git_info=$(__git_branch)
     if [ -n "$git_info" ]; then
-        c_git=$(__git_state_color)
+        #c_git=$(__git_state_color)
+        c_git=$c_yellow
         git_segment=" ${c_git}${git_info}${c_reset}"
     fi
 
@@ -110,9 +112,9 @@ PROMPT_COMMAND=__set_prompt
 # ==============================================================================
 
 # Prompt before overwriting/removing and human-readable output
-alias cp='cp -iv'
-alias mv='mv -iv'
-alias rm='rm -iv'
+#alias cp='cp -iv'
+#alias mv='mv -iv'
+#alias rm='rm -iv'
 alias mkdir='mkdir -pv'
 alias df='df -h'
 alias du='du -sh'

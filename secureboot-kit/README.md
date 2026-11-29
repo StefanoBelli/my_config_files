@@ -1,0 +1,57 @@
+# SecureBoot Kit
+---
+
+Stuff I use to setup secure boot manually.
+
+ * Shim
+ * GRUB standalone (```shim_lock```)
+ * Signed kernel image
+ * Signed NVIDIA drivers
+
+ ```# make install``` installs the scripts and the pacman hooks.
+ 
+ ```# make unistall``` does the exact opposite.
+
+## ```generate-mok.sh```
+
+Generates and enrolls MOK, requires restart in order for Shim to complete the operation.
+
+**This has to be run only once (at secure boot setup)**.
+
+## ```install-grub-mkstandalone.sh```
+
+Generates a grub config (```/boot/grub/grub.cfg```) according to ```/etc/defaults/grub``` specifications,
+then the standalone GRUB EFI executable (comprising both the config and the modules) and finally signs (with the MOK) the
+EFI executable which will be run by Shim.
+
+**This has to be run at secure boot setup, when changing the GRUB config (e.g. kernel cmdline changes) and upon GRUB updates**.
+
+## ```install-shim.sh```
+
+This script can be run in two modes:
+ * Setup mode: using yay (an AUR helper), installs ```shim-signed-bin```, then copies the ```shimx64.efi``` 
+ (and its MOK manager, ```mmx64.efi```) executable in the ESP, then configures EFI boot entries (using ```efibootmgr```).
+
+ * Updates mode: only copies the ```shimx64.efi``` and ```mmx64.efi``` into the ESP. Assumes EFI boot settings are already ok.
+
+## ```sign-kernel-image.sh```
+
+Signs the /boot/vmlinuz-linux kernel image. Relies on sbsign.
+
+**This has to be run at secure boot setup and when there is a kernel image reinstall/update**.
+
+## ```sign-nvidia-open-kmods.sh```
+
+Signs the kernel NVIDIA kernel modules. Relies on the sign-file script (provided along with the kernel sources).
+
+Works by referencing /lib/modules/$(uname -r) or by specifying the kernel version manually (useful on linux package upgrades).
+
+** This has to be run at secure boot setup, when there is a driver update/reinstall or kernel upgrade**.
+
+### Pacman hooks
+
+Pacman hooks allow us to implement the above explained behavior.
+
+### Kernel lockdown
+
+Ensure kernel lockdown is enabled.

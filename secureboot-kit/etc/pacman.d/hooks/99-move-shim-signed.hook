@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = shim-signed-bin
+
+[Action]
+Description = Copying Microsoft-signed Shim into ESP
+When = PostTransaction
+Exec = /usr/bin/install-shim copy-only

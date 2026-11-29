@@ -1,0 +1,11 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = grub
+
+[Action]
+Description = Generating GRUB config and standalone EFI executable, then signing it with MOK...
+When = PostTransaction
+Exec = /usr/bin/install-grub-mkstandalone
+Depends = sbsigntools

@@ -1,0 +1,11 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Path
+Target = usr/lib/modules/*/vmlinuz
+
+[Action]
+NeedsTargets
+Description = Signing nvidia-open kernel modules with MOK (caused by: kernel image changes)...
+When = PostTransaction
+Exec = /usr/bin/sign-nvidia-open-kmods

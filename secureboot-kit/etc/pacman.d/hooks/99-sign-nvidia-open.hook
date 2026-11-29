@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = nvidia-open
+
+[Action]
+Description = Signing nvidia-open kernel modules with MOK (caused by: package changes)...
+When = PostTransaction
+Exec = /usr/bin/sign-nvidia-open-kmods this-kernel
