@@ -6,20 +6,7 @@ HASH_ALGO=sha256
 MOD_COMP=.zst
 KEY=$SBDIR/$MOKNAME.key
 CERT=$SBDIR/$MOKNAME.crt
-KVER=$(uname -r)
-
-if [[ $1 != "this-kernel" ]]; then
-	while read -r line; do
-		case "$line" in
-			usr/lib/modules/*/vmlinuz)
-				KVER="${line#usr/lib/modules/}"
-				KVER="${KVER%/vmlinuz}"
-				echo "detected kernel version: $KVER"
-				break
-				;;
-		esac
-	done
-fi
+KVER=$(</usr/src/linux/version)
 
 extract() {
 	echo "extracting $1..."
@@ -38,6 +25,8 @@ compress() {
 	echo "compressing $1..."
 	zstd --rm $1
 }
+
+echo "kernel version: $KVER"
 
 cd $(dirname $(modinfo -n nvidia))
 

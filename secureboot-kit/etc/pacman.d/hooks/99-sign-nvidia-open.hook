@@ -7,4 +7,4 @@ Target = nvidia-open
 [Action]
 Description = Signing nvidia-open kernel modules with MOK (caused by: package changes)...
 When = PostTransaction
-Exec = /bin/sh -c 'echo "usr/lib/modules/$(</usr/src/linux/version)/vmlinuz" | /usr/bin/sign-nvidia-open-kmods'
+Exec = /usr/bin/sign-nvidia-open-kmods
