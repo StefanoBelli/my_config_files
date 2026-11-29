@@ -36,17 +36,22 @@ This script can be run in two modes:
 
 ## ```sign-kernel-image.sh```
 
-Signs the /boot/vmlinuz-linux kernel image. Relies on sbsign.
+Signs the ```/boot/vmlinuz-linux``` kernel image. Relies on ```sbsign```.
 
 **This has to be run at secure boot setup and when there is a kernel image reinstall/update**.
 
 ## ```sign-nvidia-open-kmods.sh```
 
-Signs the kernel NVIDIA kernel modules. Relies on the sign-file script (provided along with the kernel sources).
+Signs the kernel NVIDIA kernel modules. Relies on the ```sign-file``` script (provided along with the kernel sources).
 
-Works by referencing /lib/modules/$(uname -r) or by specifying the kernel version manually (useful on linux package upgrades).
+Works by referencing ```/lib/modules/$(uname -r)/...``` or by specifying the kernel version manually (useful on linux package upgrades)
+via STDIN, rather than cmdline upgrades (caused by ```NeedsTargets```).
 
-** This has to be run at secure boot setup, when there is a driver update/reinstall or kernel upgrade**.
+**This has to be run at secure boot setup, when there is a driver update/reinstall or kernel upgrade**.
+
+### Check signatures
+
+Use ```sbverify --cert </path/to/MOK.crt> <image>```
 
 ### Pacman hooks
 
