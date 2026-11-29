@@ -4,7 +4,6 @@ HOOKS= \
 		99-make-grub-standalone-and-sign.hook \
 		99-move-shim-signed.hook \
 		99-sign-kernel-image.hook \
-		99-sign-nvidia-open-on-kernel-image.hook \
 		99-sign-nvidia-open.hook
 SCRIPTS= \
 		generate-mok \

@@ -53,7 +53,7 @@ Signs the kernel NVIDIA kernel modules. Relies on the ```sign-file``` script (pr
 Works by referencing ```/lib/modules/$(uname -r)/...``` or by specifying the kernel version manually (useful on linux package upgrades)
 via STDIN, rather than cmdline upgrades (caused by ```NeedsTargets```).
 
-**This has to be run at secure boot setup, when there is a driver update/reinstall or kernel upgrade**.
+**This has to be run at secure boot setup, when there is a driver update/reinstall**.
 
 ### Check signatures
 
@@ -61,7 +61,10 @@ Use ```sbverify --cert </path/to/MOK.crt> <image>```
 
 ### Pacman hooks
 
-Pacman hooks allow us to implement the above explained behavior.
+Pacman hooks allow us to implement the above explained behavior. 
+
+**NOTE**: there should be no need to re-sign out-of-tree modules when the kernel itself upgrades, since the oot modules packages are aligned
+to the linux package version.
 
 ### Kernel lockdown
 

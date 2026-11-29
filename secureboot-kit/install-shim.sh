@@ -8,9 +8,9 @@ SHIMX64EFI=/EFI/Arch/shimx64.efi
 MMX64EFI=/EFI/Arch/mmx64.efi
 LABEL=Shim
 
-if [[ $1 != "copy-only" ]]; then
-	yay -S --noconfirm shim-signed-bin
-fi
+#if [[ $1 != "copy-only" ]]; then
+#	yay -S --noconfirm shim-signed-bin
+#fi
 
 echo "copying shim EFI executables..."
 
