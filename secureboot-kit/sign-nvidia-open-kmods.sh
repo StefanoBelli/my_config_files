@@ -7,28 +7,34 @@ MOD_COMP=.zst
 KEY=$SBDIR/$MOKNAME.key
 CERT=$SBDIR/$MOKNAME.crt
 KVER=$(</usr/src/linux/version)
+SIGN_FILE=/lib/modules/$KVER/build/scripts/sign-file
+EXTRA_MODULES=/lib/modules/$KVER/extramodules
 
+# depending on compression algo, change here
 extract() {
 	echo "extracting $1..."
-	unzstd --rm $1
+	unzstd --rm $1 
 }
 
 sign() {
 	echo "signing $1..."
-    /lib/modules/$KVER/build/scripts/sign-file $HASH_ALGO \
+    $SIGN_FILE $HASH_ALGO \
         $KEY \
         $CERT \
         $1
 }
 
+# depending on compression algo, change here
 compress() {
 	echo "compressing $1..."
 	zstd --rm $1
 }
 
-echo "kernel version: $KVER"
+echo " -- kernel version: $KVER"
+echo "   --> sign-file: $SIGN_FILE"
+echo "   --> extramodules: $EXTRA_MODULES"
 
-cd $(dirname $(modinfo -n nvidia))
+cd $EXTRA_MODULES
 
 for mod in *.ko${MOD_COMP}; do
     base="${mod%${MOD_COMP}}"
