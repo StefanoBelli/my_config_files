@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+uki="$3"
+[[ -n "$uki" ]] || exit 0
+
+signeduki=/boot/efi/EFI/Shim/grubx64.efi
+SBBASE=/etc/secureboot-keys
+key=$SBBASE/MOK.key
+cert=$SBBASE/MOK.crt
+
+echo "copying UKI into $signeduki..."
+cp "$uki" "$signeduki" || exit 1
+
+echo "signing UKI $signeduki with specified MOK key"
+sbsign "$signeduki" --key "$key" --cert "$cert" --output "$signeduki" || exit 2
+
+echo "checking signature"
+sbverify --cert "$cert" "$signeduki"
