@@ -69,3 +69,15 @@ to the linux package version.
 ### Kernel lockdown
 
 Ensure kernel lockdown is enabled: this ensures, among other things, that only signed modules can be loaded into the kernel.
+
+## Unified Kernel Images (UKIs)
+
+Mainly I don't use UKIs, but a script is provided to allow ```mkinitcpio``` to move and sign the UKI to ```$esp/EFI/Shim/grubx64.efi``` to
+let Shim chainload it. 
+
+This requires you to change the default ```linux.preset``` to tell ```mkinitcpio``` to generate the UKI
+(see ```/etc/mkinitcpio.d/linux.preset```), and don't forget to specify the kernel cmdline (I do it by editing ```/etc/kernel/cmdline```).
+
+**NOTE**: every time the Linux kernel is updated (Arch ```linux``` package), the initramfs is regenerated!
+
+**NOTE1**: You'll need to install UKI support manually.
