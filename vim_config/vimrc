@@ -1,9 +1,13 @@
 set shell=/bin/sh
 set nocompatible
 set autoindent
-set tabstop=4
-set softtabstop=0
-set shiftwidth=4
+" begin tab settings
+set noexpandtab " no spaces, only real tabs
+set smarttab " 
+set tabstop=8 " tab equals 8 spaces
+set softtabstop=0 " no fake tabs 
+set shiftwidth=0 " autoindent, same as tabstop
+" end tab settings
 set hlsearch
 set ignorecase
 set incsearch
@@ -38,10 +42,16 @@ set antialias
 set smartindent
 set cursorline
 set showmatch
+set hidden
 set t_Co=256
 set foldmethod=manual
 syntax on
 filetype plugin indent on
+augroup choose_correct_indent
+	autocmd!
+	autocmd FileType c,cpp,cc,cxx,h,hh,hxx,hpp,tpp
+		\ setlocal indentexpr= cindent cinoptions=(0,W4,t0,g0,l1,:0,L-1
+augroup END
 
 set termguicolors
 set background=dark
@@ -55,11 +65,16 @@ call plug#end()
 
 colorscheme ayu
 
+" Copy to/Paste from system clipboard
+vnoremap <leader>y "+y
+nnoremap <leader>yy "+yy
+
+nnoremap <leader>p "+p
+vnoremap <leader>p "+p
+
 nmap <F8> :NERDTree<CR>
 
-nnoremap <F6> zfa}
-nnoremap <F7> zo
-
+" Window control
 nnoremap <TAB>h <C-w>h
 nnoremap <TAB>j <C-w>j
 nnoremap <TAB>k <C-w>k
@@ -74,14 +89,31 @@ nmap <leader>q :bdelete<cr>
 nmap <leader>c :set paste<cr>
 nmap <leader>d :set nopaste<cr>
 
-nmap <F4> :tabedit<cr>
-nmap <leader>y :tabonly<cr>
-nmap <leader>b :tabfirst<cr>
-nmap <leader>i :tablast<cr>
-nmap <leader>r :tabfind 
-nmap <leader>m :tabmove 
+" Tab control
+nmap <F4> :tabnew<cr>
+nmap <F5> :tabclose<cr>
+nnoremap <TAB>n :tabnext<cr>
+nnoremap <TAB>p :tabprevious<cr>
+nnoremap <TAB>c :<C-u>execute (v:count > 0 ? v:count : '') . 'tabclose'<cr>
+nnoremap <TAB>m :<C-u>execute (v:count > 0 ? ':normal ' . v:count . 'gt' : ':echoerr "tab num required"')<cr>
+nnoremap <TAB>^ :tabfirst<cr>
+nnoremap <TAB>$ :tablast<cr>
 
 nmap <leader>n :noh<cr>
+
+" Buffer control
+nmap <F6> :enew<cr>
+nmap <F6>f :e 
+nmap <F6>c :badd
+nmap <F7> :bd<cr>
+nmap <F7>f :bd!<cr>
+nnoremap <TAB>bl :ls<cr>
+nnoremap <TAB>blc :ls<cr>:b<space>
+nnoremap <TAB>bn :bnext<cr>
+nnoremap <TAB>bp :bprevious<cr>
+nnoremap <TAB>bb :b#<cr>
+nnoremap <TAB>bo :<C-u>execute (v:count > 0 ? ':b ' . v:count : ':echoerr "buf num required"')<cr>
+nnoremap <TAB>bc :<C-u>execute (v:count > 0 ? ':bd ' . v:count : ':echoerr "buf num required"')<cr>
 
 " ycm settings
 " installed manually
