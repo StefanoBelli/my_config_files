@@ -102,12 +102,12 @@ nnoremap <TAB>$ :tablast<cr>
 nmap <leader>n :noh<cr>
 
 " Buffer control
-nmap <F6> :enew<cr>
+nmap <F6>x :enew<cr>
 nmap <F6>f :e 
 nmap <F6>c :badd
-nmap <F7> :bd<cr>
+nmap <F7>x :bd<cr>
 nmap <F7>f :bd!<cr>
-nnoremap <TAB>bl :ls<cr>
+nnoremap <TAB>bls :ls<cr>
 nnoremap <TAB>blc :ls<cr>:b<space>
 nnoremap <TAB>bn :bnext<cr>
 nnoremap <TAB>bp :bprevious<cr>
